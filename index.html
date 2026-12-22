@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiet Corners · 校园安静角落</title>
+  <meta name="description" content="Discover and share quiet campus corners for studying, unwinding, and photography." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/favicon.svg" alt="" width="28" height="28" />
+        <span class="brand-name" data-i18n="brandName">Quiet Corners</span>
+      </a>
+      <div class="header-controls">
+        <button id="lang-toggle" class="btn-ghost" type="button">EN</button>
+        <button id="theme-toggle" class="btn-ghost" type="button">☾ 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="hero-eyebrow" data-i18n="heroEyebrow">校园安静角落 · 轻记录与共享</span>
+          <h1 class="hero-title" data-i18n="heroTitle">找到此刻最适合你的安静角落</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            不用再靠口口相传。记录校园里安静自习、发呆或拍风景的好去处，按光线、插座与时间段轻松发现下一处栖息地。
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="btn-recommend-now" class="btn-secondary" type="button" data-i18n="btnRecommendNow">
+            现在推荐
+          </button>
+          <button id="btn-add-corner" class="btn-primary" type="button" data-i18n="btnAddCorner">
+            + 添加角落
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommend Now Panel -->
+    <section id="recommend-section" class="recommend-section" hidden aria-live="polite">
+      <div class="container">
+        <div class="recommend-panel">
+          <div class="recommend-header">
+            <div>
+              <h2 class="recommend-title" data-i18n="recommendTitle">现在最适合去的 3 个角落</h2>
+              <p id="recommend-meta" class="recommend-meta"></p>
+            </div>
+            <button id="btn-close-recommend" class="btn-text" type="button" data-i18n="btnCloseRecommend">
+              收起推荐
+            </button>
+          </div>
+          <div id="recommend-grid" class="recommend-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="filter-section" aria-label="Filters">
+      <div class="container">
+        <div class="filter-panel">
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label class="filter-label" for="filter-activity" data-i18n="filterActivity">适合做什么</label>
+              <select id="filter-activity" class="filter-select">
+                <option value="all" data-i18n="filterAll">全部</option>
+                <option value="study" data-i18n="activity_study">自习</option>
+                <option value="zoneout" data-i18n="activity_zoneout">发呆</option>
+                <option value="photo" data-i18n="activity_photo">拍照</option>
+                <option value="chat" data-i18n="activity_chat">轻声聊天</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-quietness" data-i18n="filterQuietness">安静程度</label>
+              <select id="filter-quietness" class="filter-select">
+                <option value="all" data-i18n="quietnessAny">不限</option>
+                <option value="3" data-i18n="quietness3Plus">3 分及以上（较安静）</option>
+                <option value="4" data-i18n="quietness4Plus">4 分及以上（很安静）</option>
+                <option value="5" data-i18n="quietness5Only">5 分（极安静）</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-time" data-i18n="filterTime">最佳时间段</label>
+              <select id="filter-time" class="filter-select">
+                <option value="all" data-i18n="filterAll">全部</option>
+                <option value="morning" data-i18n="time_morning">早上</option>
+                <option value="afternoon" data-i18n="time_afternoon">下午</option>
+                <option value="evening" data-i18n="time_evening">傍晚</option>
+                <option value="night" data-i18n="time_night">晚上</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-outlet" data-i18n="filterOutlet">电源插座</label>
+              <select id="filter-outlet" class="filter-select">
+                <option value="all" data-i18n="outletAny">不限</option>
+                <option value="yes" data-i18n="outletOnlyYes">仅看有插座</option>
+                <option value="no" data-i18n="outletOnlyNo">无插座也可 / 户外</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-footer">
+            <p id="wall-count" class="wall-count"></p>
+            <button id="btn-reset-filters" class="btn-text" type="button" hidden data-i18n="btnResetFilters">
+              重置筛选
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corner Card Wall -->
+    <section class="wall-section" aria-label="Quiet corners list">
+      <div class="container">
+        <div id="corners-grid" class="corners-grid"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title" data-i18n="emptyTitle">没有找到符合条件的角落</p>
+          <p class="empty-desc" data-i18n="emptyDesc">可以放宽筛选条件，或者把你私藏的校园角落记录进来。</p>
+          <button id="btn-empty-reset" class="btn-secondary" type="button" data-i18n="emptyReset">
+            查看全部角落
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerLeft">Quiet Corners · 纯本地静态网页，数据仅保存在你的浏览器中</span>
+      <span data-i18n="footerRight">Cosmo Hacks 2026 · Tech for Student &amp; Community Life</span>
+    </div>
+  </footer>
+
+  <!-- Add Corner Modal -->
+  <div id="add-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="add-modal-title" class="modal-title" data-i18n="addModalTitle">添加我的安静角落</h2>
+        <button id="btn-close-add" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="add-corner-form" class="corner-form" novalidate>
+        <div class="form-field">
+          <label class="form-label" for="input-name" data-i18n="fieldName">角落名称 *</label>
+          <input id="input-name" name="name" class="form-input" type="text" maxlength="50" required data-i18n-placeholder="fieldNamePlaceholder" placeholder="例如：主楼四层西侧露台" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="input-location" data-i18n="fieldLocation">大致位置 *</label>
+          <input id="input-location" name="location" class="form-input" type="text" maxlength="80" required data-i18n-placeholder="fieldLocationPlaceholder" placeholder="例如：教学楼西侧楼梯旁 · 靠窗长凳" />
+        </div>
+
+        <div class="form-field">
+          <span class="form-label" data-i18n="fieldQuietness">安静程度（1–5）*</span>
+          <div class="pill-group">
+            <label class="pill-option"><input type="radio" name="quietness" value="1" /><span>1</span></label>
+            <label class="pill-option"><input type="radio" name="quietness" value="2" /><span>2</span></label>
+            <label class="pill-option"><input type="radio" name="quietness" value="3" /><span>3</span></label>
+            <label class="pill-option"><input type="radio" name="quietness" value="4" checked /><span>4</span></label>
+            <label class="pill-option"><input type="radio" name="quietness" value="5" /><span>5</span></label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <span class="form-label" data-i18n="fieldActivities">适合做什么（可多选）*</span>
+          <div class="pill-group">
+            <label class="pill-option"><input type="checkbox" name="activities" value="study" checked /><span data-i18n="activity_study">自习</span></label>
+            <label class="pill-option"><input type="checkbox" name="activities" value="zoneout" /><span data-i18n="activity_zoneout">发呆</span></label>
+            <label class="pill-option"><input type="checkbox" name="activities" value="photo" /><span data-i18n="activity_photo">拍照</span></label>
+            <label class="pill-option"><input type="checkbox" name="activities" value="chat" /><span data-i18n="activity_chat">轻声聊天</span></label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <span class="form-label" data-i18n="fieldBestTimes">最佳时间段（可多选）*</span>
+          <div class="pill-group">
+            <label class="pill-option"><input type="checkbox" name="bestTimes" value="morning" /><span data-i18n="time_morning">早上</span></label>
+            <label class="pill-option"><input type="checkbox" name="bestTimes" value="afternoon" checked /><span data-i18n="time_afternoon">下午</span></label>
+            <label class="pill-option"><input type="checkbox" name="bestTimes" value="evening" /><span data-i18n="time_evening">傍晚</span></label>
+            <label class="pill-option"><input type="checkbox" name="bestTimes" value="night" /><span data-i18n="time_night">晚上</span></label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <span class="form-label" data-i18n="fieldOutlet">有没有插座 *</span>
+          <div class="pill-group">
+            <label class="pill-option"><input type="radio" name="hasOutlet" value="yes" checked /><span data-i18n="outletYes">有插座</span></label>
+            <label class="pill-option"><input type="radio" name="hasOutlet" value="no" /><span data-i18n="outletNo">无插座</span></label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="input-lighting" data-i18n="fieldLighting">光线怎么样 *</label>
+          <input id="input-lighting" name="lighting" class="form-input" type="text" maxlength="80" required data-i18n-placeholder="fieldLightingPlaceholder" placeholder="例如：下午斜阳柔和，不刺眼" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="input-tip" data-i18n="fieldTip">补充贴士（选填）</label>
+          <textarea id="input-tip" name="tip" class="form-textarea" maxlength="140" data-i18n-placeholder="fieldTipPlaceholder" placeholder="例如：避开下课十分钟，靠墙有两个插座"></textarea>
+        </div>
+
+        <p id="form-error" class="form-error" hidden></p>
+
+        <div class="modal-footer">
+          <button id="btn-cancel-add" class="btn-ghost" type="button" data-i18n="btnCancel">取消</button>
+          <button class="btn-primary" type="submit" data-i18n="btnSaveCorner">保存角落</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div id="share-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="share-modal-title" class="modal-title" data-i18n="shareModalTitle">分享这个安静角落</h2>
+        <button id="btn-close-share" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="share-preview-wrap">
+        <canvas id="share-canvas" class="share-canvas" aria-label="Share card preview"></canvas>
+      </div>
+      <div class="share-actions">
+        <button id="btn-download-card" class="btn-primary" type="button" data-i18n="btnDownloadCard">
+          下载分享卡片 (PNG)
+        </button>
+        <button id="btn-copy-text" class="btn-secondary" type="button" data-i18n="btnCopyText">
+          复制文字介绍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
